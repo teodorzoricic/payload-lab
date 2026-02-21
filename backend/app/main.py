@@ -83,3 +83,31 @@ def jwt_decode(token: str):
     )
 
     return decoded
+
+# -----------------------------
+# PAYLOADS
+# -----------------------------
+
+import json
+import os
+
+DATA_FILE = os.path.join(
+    os.path.dirname(__file__),
+    "data",
+    "payloads.json"
+)
+
+
+@app.get("/payloads")
+def get_payloads(category: str = None):
+
+    with open(DATA_FILE, "r") as f:
+        payloads = json.load(f)
+
+    if category:
+        payloads = [
+            p for p in payloads
+            if p["category"] == category
+        ]
+
+    return payloads
