@@ -28,6 +28,32 @@ export default function Home() {
 
   }, [category]);
 
+  async function copyPayload(text) {
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    alert("Copied!");
+
+  } catch  {
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = text;
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+
+    document.execCommand("copy");
+
+    document.body.removeChild(textarea);
+
+    alert("Copied!");
+  }
+}
+
   const filtered = payloads.filter((p) =>
     p.payload.toLowerCase().includes(search.toLowerCase()) ||
     p.name.toLowerCase().includes(search.toLowerCase())
@@ -74,17 +100,48 @@ export default function Home() {
       <div className="p-4 grid gap-4">
 
         {filtered.map((p) => (
+
           <div
             key={p.id}
             className="border border-green-700 p-4 rounded"
           >
-            <h2 className="text-xl text-green-300">
-              {p.name}
-            </h2>
 
-            <p className="text-green-500 text-sm">
-              {p.category.toUpperCase()}
-            </p>
+            <div className="flex justify-between items-center">
+
+              <div>
+                <h2 className="text-xl text-green-300">
+                  {p.name}
+                </h2>
+
+                <p className="text-green-500 text-sm">
+                  {p.category.toUpperCase()}
+                </p>
+                <div className="flex gap-2 mt-2 flex-wrap">
+
+  <span className="border border-green-700 px-2 py-1 text-xs">
+    {p.difficulty}
+  </span>
+
+ {p.tags?.map((tag, index) => (
+    <span
+      key={index}
+      className="border border-green-900 px-2 py-1 text-xs text-green-500"
+    >
+      #{tag}
+    </span>
+  ))}
+
+</div>
+              </div>
+
+             <button
+  onClick={() => copyPayload(p.payload)}
+  className="border border-green-500 px-3 py-1 hover:bg-green-900 transition"
+>
+  Copy Payload
+</button>
+
+            </div>
 
             <p className="mt-3 text-green-200">
               {p.description}
@@ -95,6 +152,7 @@ export default function Home() {
                 {p.payload}
               </code>
             </div>
+
           </div>
         ))}
 
