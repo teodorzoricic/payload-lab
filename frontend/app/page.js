@@ -8,6 +8,8 @@ export default function Home() {
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
 
+  const [selectedPayload, setSelectedPayload] = useState(null);
+
   useEffect(() => {
 
     async function loadPayloads() {
@@ -102,9 +104,10 @@ export default function Home() {
         {filtered.map((p) => (
 
           <div
-            key={p.id}
-            className="border border-green-700 p-4 rounded"
-          >
+  key={p.id}
+  onClick={() => setSelectedPayload(p)}
+  className="border border-green-700 p-4 rounded cursor-pointer hover:bg-green-950"
+>
 
             <div className="flex justify-between items-center">
 
@@ -157,6 +160,132 @@ export default function Home() {
         ))}
 
       </div>
+        {/* SANDBOX */}
+{selectedPayload && (
+  <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-8 z-50">
+
+    <div className="bg-black border border-green-700 w-full max-w-4xl p-6 rounded">
+
+      <div className="flex justify-between items-center mb-4">
+
+        <h2 className="text-2xl text-green-300">
+          Payload Sandbox
+        </h2>
+
+        <button
+          onClick={() => setSelectedPayload(null)}
+          className="border border-red-500 px-3 py-1"
+        >
+          Close
+        </button>
+
+      </div>
+
+      <p className="text-green-500 mb-4">
+        Testing:
+      </p>
+
+      <div className="border border-green-800 p-4 bg-black mb-6">
+        <code>{selectedPayload.payload}</code>
+      </div>
+
+      <iframe
+        title="sandbox"
+        className="w-full h-96 border border-green-700 bg-white"
+        sandbox="allow-scripts"
+        srcDoc={`
+<html>
+<head>
+  <style>
+    body {
+      background: #0f172a;
+      color: #00ff88;
+      font-family: monospace;
+      padding: 30px;
+    }
+
+    .card {
+      border: 1px solid #00ff88;
+      padding: 20px;
+      border-radius: 10px;
+      background: #020617;
+    }
+
+    input {
+      background: black;
+      border: 1px solid #00ff88;
+      color: #00ff88;
+      padding: 10px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      background: black;
+      border: 1px solid #00ff88;
+      color: #00ff88;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 20px;
+      border: 1px dashed #00ff88;
+      padding: 15px;
+      min-height: 80px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Vulnerable Comment System</h1>
+
+    <p>
+      This page renders user input directly into HTML.
+    </p>
+
+    <input
+      id="comment"
+      placeholder="Write comment..."
+    />
+
+    <button onclick="postComment()">
+      Post Comment
+    </button>
+
+    <div id="output"></div>
+
+  </div>
+
+  <script>
+
+    document.getElementById("comment").value =
+\`${selectedPayload.payload}\`;
+
+function postComment() {
+
+  const text =
+    document.getElementById("comment").value;
+
+  document.getElementById("output").innerHTML =
+    text;
+}
+
+  </script>
+
+</body>
+</html>
+`}
+      />
+
+    </div>
+
+  </div>
+)}
     </div>
   );
 }
